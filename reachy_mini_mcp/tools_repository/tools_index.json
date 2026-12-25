@@ -91,6 +91,36 @@
       "name": "get_health_status",
       "enabled": true,
       "definition_file": "get_health_status.json"
+    },
+    {
+      "name": "speak",
+      "enabled": true,
+      "definition_file": "speak.json"
+    },
+    {
+      "name": "listen",
+      "enabled": true,
+      "definition_file": "listen.json"
+    },
+    {
+      "name": "get_camera_frame",
+      "enabled": true,
+      "definition_file": "get_camera_frame.json"
+    },
+    {
+      "name": "start_watch",
+      "enabled": true,
+      "definition_file": "start_watch.json"
+    },
+    {
+      "name": "get_events",
+      "enabled": true,
+      "definition_file": "get_events.json"
+    },
+    {
+      "name": "stop_watch",
+      "enabled": true,
+      "definition_file": "stop_watch.json"
     }
   ]
 }

@@ -1,0 +1,37 @@
+{
+  "name": "get_camera_frame",
+  "description": "Capture one frame from the robot's camera and save it locally.\n\nThe robot's camera is a Raspberry Pi CSI device (unicam/IMX708), so capture goes through libcamera's rpicam-still over SSH — plain V4L2 does not work on this sensor. The daemon keeps its media hardware released by default, so libcamera can use the camera directly. Returns the absolute path of the saved JPEG; read that file to see the frame.",
+  "parameters": {
+    "required": [],
+    "optional": [
+      {
+        "name": "width",
+        "type": "number",
+        "default": 1280,
+        "description": "Frame width in pixels"
+      },
+      {
+        "name": "height",
+        "type": "number",
+        "default": 720,
+        "description": "Frame height in pixels"
+      },
+      {
+        "name": "quality",
+        "type": "number",
+        "default": 85,
+        "description": "JPEG quality (1-100)"
+      },
+      {
+        "name": "save_path",
+        "type": "string",
+        "default": null,
+        "description": "Local file path to save the frame to (default: a timestamped file in the temp dir)"
+      }
+    ]
+  },
+  "execution": {
+    "type": "script",
+    "script_file": "get_camera_frame.py"
+  }
+}

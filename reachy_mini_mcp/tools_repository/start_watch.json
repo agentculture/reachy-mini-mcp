@@ -1,0 +1,31 @@
+{
+  "name": "start_watch",
+  "description": "Start the constant sensing stream: a background loop that polls the robot's state and records events.\n\nThe loop polls the daemon's full state at a fixed interval and appends events to a bounded ring buffer when something notable happens: head movement beyond a threshold, antenna movement, sound direction-of-arrival, or poll errors. Read the events with get_events, stop with stop_watch.",
+  "parameters": {
+    "required": [],
+    "optional": [
+      {
+        "name": "interval",
+        "type": "number",
+        "default": 2.0,
+        "description": "Poll interval in seconds (clamped to 0.5..60)"
+      },
+      {
+        "name": "head_threshold",
+        "type": "number",
+        "default": 0.15,
+        "description": "L1 norm (radians) of pitch+yaw+roll change that counts as head movement"
+      },
+      {
+        "name": "antenna_threshold",
+        "type": "number",
+        "default": 0.2,
+        "description": "Absolute antenna position change (radians) that counts as antenna movement"
+      }
+    ]
+  },
+  "execution": {
+    "type": "script",
+    "script_file": "start_watch.py"
+  }
+}

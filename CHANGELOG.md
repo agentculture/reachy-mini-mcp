@@ -4,6 +4,20 @@ All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/), and this
 project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-12-25
+
+### Added
+
+- `speak` tool — robot speech via Piper TTS on the robot plus daemon `play_sound` (the daemon holds the audio hardware exclusively, so direct aplay fails; synthesis runs over SSH and playback through the daemon API).
+- `listen` tool — mic capture from the XVF3800 array (16 kHz stereo, the device rejects mono at 16 kHz), in-memory mono downmix, and transcription through the lobes gateway STT lane (OpenAI-compatible `/v1/audio/transcriptions`).
+- `get_camera_frame` tool — one-shot camera frames via libcamera `rpicam-still` over SSH (the CSI/unicam sensor does not work through plain V4L2), saved locally for inspection.
+- Constant sensing stream: `start_watch` / `get_events` / `stop_watch` — a background loop on the server event loop polling daemon state and recording head movement, antenna movement, sound direction-of-arrival, and poll errors into a bounded ring buffer (`_watch.py` shared registry).
+- `robot-watch` OpenCode plugin (`.opencode/plugins/robot-watch/`) — auto-listen/act hook: flag-free daemon polling of `/api/state/doa` (`speech_detected` edge-triggered, debounced) wakes the session with `ctx.session.prompt` naming the tools to call, plus a log-only `experimental.mcp.event` subscription as a feature-detection instrument.
+
+### Changed
+
+- Coverage config now omits `_watch.py` (robot-runtime support, same category as `_runtime.py`).
+
 ## [0.3.0] - 2026-06-23
 
 ### Added

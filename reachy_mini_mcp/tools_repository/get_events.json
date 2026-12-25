@@ -1,0 +1,25 @@
+{
+  "name": "get_events",
+  "description": "Read the sensing events recorded by start_watch, and the watch status.\n\nReturns the watch info (running, config, polls, last_error, event_count) and\nthe recorded events, newest last. Events are appended by the background watch\nloop: head_moved, antenna_moved, sound_doa, poll_error. Use since_ts to only\nevents recorded after a given unix timestamp (e.g. the last get_events call's\nts) so you can poll incrementally.\n",
+  "parameters": {
+    "required": [],
+    "optional": [
+      {
+        "name": "limit",
+        "type": "number",
+        "default": 20,
+        "description": "Maximum number of events to return (0 = all, clamped to 0..200)"
+      },
+      {
+        "name": "since_ts",
+        "type": "number",
+        "default": null,
+        "description": "Only return events recorded at or after this unix timestamp"
+      }
+    ]
+  },
+  "execution": {
+    "type": "script",
+    "script_file": "get_events.py"
+  }
+}
