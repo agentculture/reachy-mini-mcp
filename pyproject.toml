@@ -1,6 +1,6 @@
 [project]
 name = "reachy-mini-mcp"
-version = "0.3.0"
+version = "0.4.0"
 description = "MCP server + manager CLI for the Reachy Mini robot."
 readme = "README.md"
 license = "MIT"
@@ -75,6 +75,8 @@ source = ["reachy_mini_mcp"]
 omit = [
     "reachy_mini_mcp/__pycache__/*",
     # Robot runtime requires a daemon + hardware; unit tests cover the manager CLI.
+    # _watch.py is NOT omitted: it is pure module-level state and is unit-tested
+    # in tests/test_watch.py (so Sonar sees its coverage on new code).
     "reachy_mini_mcp/_runtime.py",
     "reachy_mini_mcp/server.py",
     "reachy_mini_mcp/server_openai.py",

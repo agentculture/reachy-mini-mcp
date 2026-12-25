@@ -1,0 +1,25 @@
+{
+  "name": "listen",
+  "description": "Listen through the robot's microphone array and transcribe what was said.\n\nCaptures audio from the robot's XVF3800 mic array over SSH (arecord, 16 kHz stereo — the device rejects mono at 16 kHz), downmixes to mono, and transcribes through the lobes gateway's STT lane (OpenAI-compatible /v1/audio/transcriptions). Returns the transcribed text. Use duration to choose how long to listen (seconds).",
+  "parameters": {
+    "required": [],
+    "optional": [
+      {
+        "name": "duration",
+        "type": "number",
+        "default": 4,
+        "description": "How many seconds to listen (clamped to 1..30)"
+      },
+      {
+        "name": "stt_url",
+        "type": "string",
+        "default": null,
+        "description": "Override STT endpoint URL (default: the thor lobes gateway)"
+      }
+    ]
+  },
+  "execution": {
+    "type": "script",
+    "script_file": "listen.py"
+  }
+}

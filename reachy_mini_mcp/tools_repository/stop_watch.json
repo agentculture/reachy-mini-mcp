@@ -1,0 +1,12 @@
+{
+  "name": "stop_watch",
+  "description": "Stop the constant sensing stream started by start_watch.\n\nCancels the background polling task and returns a final count of recorded\nevents. The event buffer itself is kept until the next start_watch.\n",
+  "parameters": {
+    "required": [],
+    "optional": []
+  },
+  "execution": {
+    "type": "script",
+    "script_file": "stop_watch.py"
+  }
+}
